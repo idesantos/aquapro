@@ -20,7 +20,12 @@ export const site = {
   },
   // O Ide definiu o (11) 92627-1261 como número principal (telefone e WhatsApp).
   telefone: { exibicao: '(11) 92627-1261', link: 'tel:+5511926271261' },
-  whatsapp: { exibicao: '(11) 92627-1261', numero: '5511926271261' },
+  // rastreio: link curto do SGA (pedido do Ide em 16/12/2026) — conta o clique e manda pro WhatsApp.
+  whatsapp: {
+    exibicao: '(11) 92627-1261',
+    numero: '5511926271261',
+    rastreio: 'https://sga.simbium.com/r/bEdZ9Lt3',
+  },
   email: 'academiaaquapro@gmail.com',
   instagram: 'https://www.instagram.com/aquaproacademia/',
   facebook: 'https://www.facebook.com/aquaproacademia',
@@ -41,12 +46,17 @@ export const funcionamento: {
   porDia: null,
 };
 
-// Todos os botões de WhatsApp abrem com a mesma frase (pedido do Ide em 17/11/2026).
-// Só o formulário do contato acrescenta o que a pessoa preencheu, depois da frase.
+// Todo botão de WhatsApp passa pelo link de rastreio do SGA.
+export function whatsappLink() {
+  return site.whatsapp.rastreio;
+}
+
+// Só o formulário do contato abre o WhatsApp direto, com a frase padrão (pedido do Ide em
+// 17/11/2026) seguida do que a pessoa preencheu.
 export const MSG_WHATSAPP = 'Vim do site e gostaria de saber mais';
 
-export function whatsappLink(detalhes?: string) {
-  const texto = detalhes ? `${MSG_WHATSAPP}\n\n${detalhes}` : MSG_WHATSAPP;
+export function whatsappComTexto(detalhes: string) {
+  const texto = `${MSG_WHATSAPP}\n\n${detalhes}`;
   return `https://api.whatsapp.com/send?phone=${site.whatsapp.numero}&text=${encodeURIComponent(texto)}`;
 }
 
